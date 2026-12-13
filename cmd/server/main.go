@@ -60,10 +60,11 @@ func main() {
 	h := handler.New(portfolio.FS, theme, projects, about)
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /", h.Home)
+	mux.HandleFunc("GET /{$}", h.Home)
 	mux.HandleFunc("GET /about", h.About)
 	mux.HandleFunc("GET /cv", h.CV)
 	mux.Handle("GET /static/", http.StripPrefix("/static/", h.Static()))
+	mux.HandleFunc("GET /", h.NotFound)
 
 	srv := &http.Server{
 		Addr:              ":8080",
