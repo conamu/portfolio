@@ -1,3 +1,4 @@
+# Docker images are built for linux/amd64 (GOARCH=amd64) and deployed to a linux/amd64 target.
 IMAGE ?= conamu470/portfolio
 TAG   ?= latest
 
