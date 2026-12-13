@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"bytes"
 	"html/template"
 	"io/fs"
 	"log"
@@ -69,7 +70,7 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 		Theme:    h.theme,
 		Page:     "home",
 		Projects: h.projects,
-	})
+	}, http.StatusOK)
 }
 
 func (h *Handler) About(w http.ResponseWriter, r *http.Request) {
@@ -77,35 +78,54 @@ func (h *Handler) About(w http.ResponseWriter, r *http.Request) {
 		Theme: h.theme,
 		Page:  "about",
 		About: h.about,
-	})
+	}, http.StatusOK)
 }
 
 func (h *Handler) CV(w http.ResponseWriter, r *http.Request) {
-	cv, err := config.FetchCV(h.about.CVApiURL)
+	cv, stale, err := config.FetchCV(h.about.CVApiURL)
 	if err != nil {
 		log.Printf("cv fetch error: %v", err)
 		http.Error(w, "Could not load CV data. Please try again later.", http.StatusBadGateway)
 		return
+	}
+	if stale {
+		log.Printf("cv: serving stale cached data")
 	}
 	h.render(w, "cv.html", TemplateData{
 		Theme: h.theme,
 		Page:  "cv",
 		About: h.about,
 		CV:    cv,
-	})
+	}, http.StatusOK)
 }
 
 func (h *Handler) NotFound(w http.ResponseWriter, r *http.Request) {
-	w.WriteHeader(http.StatusNotFound)
 	h.render(w, "404.html", TemplateData{
 		Theme: h.theme,
 		Page:  "notfound",
-	})
+	}, http.StatusNotFound)
 }
 
-func (h *Handler) render(w http.ResponseWriter, name string, data TemplateData) {
-	if err := h.templates.ExecuteTemplate(w, name, data); err != nil {
+func (h *Handler) render(w http.ResponseWriter, name string, data TemplateData, status int) {
+	var buf bytes.Buffer
+	if err := h.templates.ExecuteTemplate(&buf, name, data); err != nil {
 		log.Printf("template error (%s): %v", name, err)
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		if status == http.StatusOK {
+			status = http.StatusInternalServerError
+		}
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.WriteHeader(status)
+		w.Write([]byte(fallbackHTML(status)))
+		return
 	}
+	w.WriteHeader(status)
+	w.Write(buf.Bytes())
+}
+
+func fallbackHTML(status int) string {
+	msg := "Internal Server Error"
+	if status == http.StatusNotFound {
+		msg = "Not Found"
+	}
+	return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>` + msg + `</title></head><body><h1>` + msg + `</h1></body></html>`
 }
