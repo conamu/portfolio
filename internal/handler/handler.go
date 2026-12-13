@@ -14,11 +14,13 @@ import (
 
 // TemplateData is the common envelope passed to every template.
 type TemplateData struct {
-	Theme    config.Theme
-	Page     string // "home" | "about" | "cv"
-	Projects []config.Project
-	About    config.About
-	CV       config.CVData
+	Theme       config.Theme
+	Page        string // "home" | "about" | "cv"
+	Projects    []config.Project
+	About       config.About
+	CV          config.CVData
+	Description string
+	SiteURL     string
 }
 
 // Handler holds shared dependencies for all HTTP handlers.
@@ -124,6 +126,24 @@ func (h *Handler) CV(w http.ResponseWriter, r *http.Request) {
 	}, http.StatusOK)
 }
 
+// RobotsTxt serves /robots.txt: allow all routes and point at the sitemap.
+func (h *Handler) RobotsTxt(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	w.Write([]byte("User-agent: *\nAllow: /\n\nSitemap: " + config.SiteBaseURL + "/sitemap.xml\n"))
+}
+
+// SitemapXML serves /sitemap.xml: the three routes with priority/changefreq.
+func (h *Handler) SitemapXML(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/xml; charset=utf-8")
+	w.Write([]byte(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>` + config.SiteBaseURL + `/</loc><priority>1.0</priority><changefreq>monthly</changefreq></url>
+  <url><loc>` + config.SiteBaseURL + `/about</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>` + config.SiteBaseURL + `/cv</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+</urlset>
+`))
+}
+
 func (h *Handler) NotFound(w http.ResponseWriter, r *http.Request) {
 	h.render(w, "404.html", TemplateData{
 		Theme: h.theme,
@@ -132,6 +152,8 @@ func (h *Handler) NotFound(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) render(w http.ResponseWriter, name string, data TemplateData, status int) {
+	data.Description = config.Description
+	data.SiteURL = config.SiteBaseURL
 	var buf bytes.Buffer
 	if err := h.templates.ExecuteTemplate(&buf, name, data); err != nil {
 		log.Printf("template error (%s): %v", name, err)

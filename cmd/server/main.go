@@ -62,6 +62,8 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", h.Home)
+	mux.HandleFunc("GET /robots.txt", h.RobotsTxt)
+	mux.HandleFunc("GET /sitemap.xml", h.SitemapXML)
 	mux.HandleFunc("GET /about", h.About)
 	mux.HandleFunc("GET /cv", h.CV)
 	mux.Handle("GET /static/", http.StripPrefix("/static/", h.Static()))
