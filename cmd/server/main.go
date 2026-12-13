@@ -17,6 +17,7 @@ import (
 	"github.com/conamu/portfolio"
 	"github.com/conamu/portfolio/internal/config"
 	"github.com/conamu/portfolio/internal/handler"
+	"github.com/conamu/portfolio/internal/httpx"
 )
 
 // Server timeouts: short ReadHeaderTimeout to bound slow-header attacks,
@@ -68,7 +69,7 @@ func main() {
 
 	srv := &http.Server{
 		Addr:              ":8080",
-		Handler:           loggingMiddleware(mux, logger),
+		Handler:           loggingMiddleware(httpx.Gzip(httpx.CacheControl(mux)), logger),
 		ReadHeaderTimeout: readHeaderTimeout,
 		ReadTimeout:       readTimeout,
 		WriteTimeout:      writeTimeout,
