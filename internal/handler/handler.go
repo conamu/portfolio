@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"log"
 	"net/http"
+	"path"
 	"strings"
 
 	"github.com/conamu/portfolio/internal/config"
@@ -23,6 +24,7 @@ type TemplateData struct {
 // Handler holds shared dependencies for all HTTP handlers.
 type Handler struct {
 	templates *template.Template
+	staticFS  fs.FS
 	static    http.Handler
 	theme     config.Theme
 	projects  []config.Project
@@ -55,6 +57,7 @@ func New(fsys fs.FS, theme config.Theme, projects []config.Project, about config
 
 	return &Handler{
 		templates: tmpl,
+		staticFS:  staticFS,
 		static:    http.FileServerFS(staticFS),
 		theme:     theme,
 		projects:  projects,
@@ -62,8 +65,30 @@ func New(fsys fs.FS, theme config.Theme, projects []config.Project, about config
 	}
 }
 
-// Static returns the embedded static file handler (strip /static/ before using).
-func (h *Handler) Static() http.Handler { return h.static }
+// Static returns a handler for embedded static files (strip /static/ before using).
+// Valid files are served by the FileServer; anything else (missing, directory,
+// traversal attempt) renders the styled 404 page instead of a FileServer text error.
+func (h *Handler) Static() http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		p := strings.TrimPrefix(path.Clean("/"+r.URL.Path), "/")
+		if p == "" || p == "." {
+			h.NotFound(w, r)
+			return
+		}
+		f, err := h.staticFS.Open(p)
+		if err != nil {
+			h.NotFound(w, r)
+			return
+		}
+		st, err := f.Stat()
+		f.Close()
+		if err != nil || st.IsDir() {
+			h.NotFound(w, r)
+			return
+		}
+		h.static.ServeHTTP(w, r)
+	})
+}
 
 func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 	h.render(w, "home.html", TemplateData{
