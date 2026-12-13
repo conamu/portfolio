@@ -3,4 +3,4 @@ portfolio
 *.test
 .env
 .claude
-.idea
+.idea.pi/
