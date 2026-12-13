@@ -88,6 +88,9 @@ type CVProjectItem struct {
 
 var cvClient = &http.Client{Timeout: 8 * time.Second}
 
+// now is time.Now; it is a variable so tests can substitute a fixed clock.
+var now = time.Now
+
 const (
 	cacheTTL     = 10 * time.Minute
 	maxBodyBytes = 1 << 20 // 1 MiB
@@ -128,7 +131,7 @@ var (
 // non-nil error is returned.
 func FetchCV(apiURL string) (data CVData, stale bool, err error) {
 	cacheMu.Lock()
-	if cache != nil && time.Since(cache.fetchedAt) < cacheTTL {
+	if cache != nil && now().Sub(cache.fetchedAt) < cacheTTL {
 		data = cache.data
 		cacheMu.Unlock()
 		return data, false, nil
@@ -146,7 +149,7 @@ func FetchCV(apiURL string) (data CVData, stale bool, err error) {
 	}
 
 	cacheMu.Lock()
-	cache = &cacheEntry{data: live, fetchedAt: time.Now()}
+	cache = &cacheEntry{data: live, fetchedAt: now()}
 	cacheMu.Unlock()
 	return live, false, nil
 }
