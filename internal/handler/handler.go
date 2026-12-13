@@ -95,6 +95,14 @@ func (h *Handler) CV(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+func (h *Handler) NotFound(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotFound)
+	h.render(w, "404.html", TemplateData{
+		Theme: h.theme,
+		Page:  "notfound",
+	})
+}
+
 func (h *Handler) render(w http.ResponseWriter, name string, data TemplateData) {
 	if err := h.templates.ExecuteTemplate(w, name, data); err != nil {
 		log.Printf("template error (%s): %v", name, err)

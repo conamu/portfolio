@@ -693,3 +693,34 @@ ul  { list-style: none; }
     padding: 0.35rem 0.65rem;
   }
 }
+
+/* ─── 404 page ────────────────────────────────────────────────────────────── */
+.notfound-section {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+.notfound-card {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.notfound-card__code {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0 0 0.5rem;
+  line-height: 1;
+}
+.notfound-card__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+.notfound-card__text {
+  color: var(--text-muted);
+  margin: 0 0 1.5rem;
+}
