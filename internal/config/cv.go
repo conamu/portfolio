@@ -3,7 +3,9 @@ package config
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
+	"sync"
 	"time"
 )
 
@@ -86,31 +88,95 @@ type CVProjectItem struct {
 
 var cvClient = &http.Client{Timeout: 8 * time.Second}
 
-var cvDataCached *CVData
+const (
+	cacheTTL     = 10 * time.Minute
+	maxBodyBytes = 1 << 20 // 1 MiB
+)
 
-// FetchCV retrieves live CV data from the rxresume public API.
-func FetchCV(apiURL string) (CVData, error) {
+// FetchError describes a failed CV fetch with a typed reason.
+type FetchError struct {
+	Op         string
+	StatusCode int // 0 when no HTTP response was received
+	Err        error
+}
 
-	if cvDataCached != nil {
-		return *cvDataCached, nil
+func (e *FetchError) Error() string {
+	if e.StatusCode != 0 {
+		return fmt.Sprintf("fetch cv: %s: unexpected status %d", e.Op, e.StatusCode)
+	}
+	if e.Err != nil {
+		return fmt.Sprintf("fetch cv: %s: %v", e.Op, e.Err)
+	}
+	return fmt.Sprintf("fetch cv: %s", e.Op)
+}
+
+func (e *FetchError) Unwrap() error { return e.Err }
+
+type cacheEntry struct {
+	data      CVData
+	fetchedAt time.Time
+}
+
+var (
+	cacheMu sync.Mutex
+	cache   *cacheEntry
+)
+
+// FetchCV returns CV data for the given API URL. If fresh cached data
+// exists it is returned without hitting the network. On fetch failure,
+// stale cached data is returned with stale=true; when no cache exists a
+// non-nil error is returned.
+func FetchCV(apiURL string) (data CVData, stale bool, err error) {
+	cacheMu.Lock()
+	if cache != nil && time.Since(cache.fetchedAt) < cacheTTL {
+		data = cache.data
+		cacheMu.Unlock()
+		return data, false, nil
+	}
+	cacheMu.Unlock()
+
+	live, err := fetchCV(apiURL)
+	if err != nil {
+		cacheMu.Lock()
+		defer cacheMu.Unlock()
+		if cache != nil {
+			return cache.data, true, nil
+		}
+		return CVData{}, false, err
 	}
 
+	cacheMu.Lock()
+	cache = &cacheEntry{data: live, fetchedAt: time.Now()}
+	cacheMu.Unlock()
+	return live, false, nil
+}
+
+func fetchCV(apiURL string) (CVData, error) {
 	resp, err := cvClient.Get(apiURL)
 	if err != nil {
-		return CVData{}, fmt.Errorf("fetch cv: %w", err)
+		return CVData{}, &FetchError{Op: "get", Err: err}
 	}
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		return CVData{}, fmt.Errorf("fetch cv: unexpected status %d", resp.StatusCode)
+		return CVData{}, &FetchError{Op: "status", StatusCode: resp.StatusCode}
+	}
+
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxBodyBytes+1))
+	if err != nil {
+		return CVData{}, &FetchError{Op: "read", Err: err}
+	}
+	if len(body) > maxBodyBytes {
+		return CVData{}, &FetchError{Op: "read", Err: fmt.Errorf("body exceeds %d bytes", maxBodyBytes)}
 	}
 
 	var envelope cvAPIResponse
-	if err := json.NewDecoder(resp.Body).Decode(&envelope); err != nil {
-		return CVData{}, fmt.Errorf("fetch cv: decode: %w", err)
+	if err := json.Unmarshal(body, &envelope); err != nil {
+		return CVData{}, &FetchError{Op: "decode", Err: err}
 	}
-
-	cvDataCached = &envelope.Data
+	if envelope.Data.Basics.Name == "" && len(envelope.Data.Sections.Experience.Items) == 0 && len(envelope.Data.Sections.Skills.Items) == 0 {
+		return CVData{}, &FetchError{Op: "decode", Err: fmt.Errorf("payload has no usable CV content")}
+	}
 
 	return envelope.Data, nil
 }
