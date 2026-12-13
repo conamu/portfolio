@@ -27,7 +27,7 @@ spec:
         - name: ghcr-conamu
       containers:
         - name: portfolio
-          image: ghcr.io/conamu/portfolio@sha256:1a0894f27a7cc5621416db152277772cd20eea268fd4ac456cb5b6ab75e42231
+          image: ghcr.io/conamu/portfolio@sha256:f2cff33c3cf58b193a09d5b905fa5d2435ef3fa9166aa3c7c54fa185114de502
           ports:
             - name: http
               containerPort: 8080
