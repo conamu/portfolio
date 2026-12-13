@@ -2,7 +2,12 @@
 IMAGE ?= ghcr.io/conamu/portfolio
 TAG   ?= latest
 
-.PHONY: build push deploy verify
+.PHONY: build push deploy verify cv
+
+# Refresh the embedded CV snapshot (data/cv.json) from the public rxresume
+# API. Run when the resume changes; commit the result.
+cv:
+	./scripts/refresh-cv.sh
 
 build:
 	docker buildx build --platform linux/amd64 -t $(IMAGE):$(TAG) .

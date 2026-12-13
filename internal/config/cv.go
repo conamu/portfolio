@@ -4,12 +4,10 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"net/http"
-	"sync"
-	"time"
+	"io/fs"
 )
 
-// cvAPIResponse is the raw envelope returned by the rxresume public API.
+// cvAPIResponse is the raw envelope returned by the public rxresume API.
 // The actual content sits one level down inside "data".
 type cvAPIResponse struct {
 	Data CVData `json:"data"`
@@ -85,103 +83,36 @@ type CVProjectItem struct {
 	URL     CVLink `json:"website"`
 }
 
-var cvClient = &http.Client{Timeout: 25 * time.Second}
-
-// now is time.Now; it is a variable so tests can substitute a fixed clock.
-var now = time.Now
-
-const (
-	cacheTTL     = 10 * time.Minute
-	maxBodyBytes = 1 << 20 // 1 MiB
-)
-
-// FetchError describes a failed CV fetch with a typed reason.
-type FetchError struct {
-	Op         string
-	StatusCode int // 0 when no HTTP response was received
-	Err        error
-}
-
-func (e *FetchError) Error() string {
-	if e.StatusCode != 0 {
-		return fmt.Sprintf("fetch cv: %s: unexpected status %d", e.Op, e.StatusCode)
-	}
-	if e.Err != nil {
-		return fmt.Sprintf("fetch cv: %s: %v", e.Op, e.Err)
-	}
-	return fmt.Sprintf("fetch cv: %s", e.Op)
-}
-
-func (e *FetchError) Unwrap() error { return e.Err }
-
-type cacheEntry struct {
-	data      CVData
-	fetchedAt time.Time
-}
-
-var (
-	cacheMu sync.Mutex
-	cache   *cacheEntry
-)
-
-// FetchCV returns CV data for the given API URL. If fresh cached data
-// exists it is returned without hitting the network. On fetch failure,
-// stale cached data is returned with stale=true; when no cache exists a
-// non-nil error is returned.
-func FetchCV(apiURL string) (data CVData, stale bool, err error) {
-	cacheMu.Lock()
-	if cache != nil && now().Sub(cache.fetchedAt) < cacheTTL {
-		data = cache.data
-		cacheMu.Unlock()
-		return data, false, nil
-	}
-	cacheMu.Unlock()
-
-	live, err := fetchCV(apiURL)
+// LoadCV reads and unpacks the committed snapshot (data/cv.json) into CVData.
+// The snapshot is refreshed by scripts/refresh-cv.sh; see data/cv.json.
+// It is kept in the raw public-API envelope shape, which is validated and
+// hidden-filtered by decodeCV.
+func LoadCV(fsys fs.FS, path string) (CVData, error) {
+	f, err := fsys.Open(path)
 	if err != nil {
-		cacheMu.Lock()
-		defer cacheMu.Unlock()
-		if cache != nil {
-			return cache.data, true, nil
-		}
-		return CVData{}, false, err
+		return CVData{}, err
 	}
-
-	cacheMu.Lock()
-	cache = &cacheEntry{data: live, fetchedAt: now()}
-	cacheMu.Unlock()
-	return live, false, nil
+	defer f.Close()
+	body, err := io.ReadAll(f)
+	if err != nil {
+		return CVData{}, err
+	}
+	return decodeCV(body)
 }
 
-func fetchCV(apiURL string) (CVData, error) {
-	resp, err := cvClient.Get(apiURL)
-	if err != nil {
-		return CVData{}, &FetchError{Op: "get", Err: err}
-	}
-	defer resp.Body.Close()
+// --- decode/validate/filter helpers used by scripts and tests ---
 
-	if resp.StatusCode != http.StatusOK {
-		return CVData{}, &FetchError{Op: "status", StatusCode: resp.StatusCode}
-	}
-
-	body, err := io.ReadAll(io.LimitReader(resp.Body, maxBodyBytes+1))
-	if err != nil {
-		return CVData{}, &FetchError{Op: "read", Err: err}
-	}
-	if len(body) > maxBodyBytes {
-		return CVData{}, &FetchError{Op: "read", Err: fmt.Errorf("body exceeds %d bytes", maxBodyBytes)}
-	}
-
+// decodeCV parses an API body, validates it, and drops hidden items.
+// It returns an error if the payload has no usable CV content.
+func decodeCV(body []byte) (CVData, error) {
 	var envelope cvAPIResponse
 	if err := json.Unmarshal(body, &envelope); err != nil {
-		return CVData{}, &FetchError{Op: "decode", Err: err}
+		return CVData{}, fmt.Errorf("decode cv: %w", err)
 	}
 	if envelope.Data.Basics.Name == "" && len(envelope.Data.Sections.Experience.Items) == 0 && len(envelope.Data.Sections.Skills.Items) == 0 {
-		return CVData{}, &FetchError{Op: "decode", Err: fmt.Errorf("payload has no usable CV content")}
+		return CVData{}, fmt.Errorf("decode cv: payload has no usable CV content")
 	}
 
-	// Drop entries explicitly hidden in the resume; they must not be
-	// rendered on the public site.
 	env := envelope.Data
 	sec := &env.Sections
 	sec.Experience.Items = filterItems(sec.Experience.Items, func(i CVExperienceItem) bool { return i.Hidden })

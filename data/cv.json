@@ -1,0 +1,472 @@
+{
+  "id": "019befbe-ff51-7733-b47b-cc4d11f4a18b",
+  "slug": "cv-english",
+  "tags": [],
+  "isPublic": true,
+  "showDownloadButtons": true,
+  "allowWordDownload": false,
+  "showInSearchEngines": false,
+  "hideContactDetails": false,
+  "isPrimary": false,
+  "isLocked": false,
+  "data": {
+    "picture": {
+      "hidden": false,
+      "fit": "cover",
+      "url": "",
+      "size": 64,
+      "rotation": 0,
+      "aspectRatio": 1,
+      "borderRadius": 0,
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "borderWidth": 0,
+      "shadowColor": "rgba(0, 0, 0, 0.5)",
+      "shadowWidth": 0
+    },
+    "basics": {
+      "name": "Constantin Amundsen",
+      "headline": "Software Engineer",
+      "email": "constantin.amundsen@gmail.com",
+      "phone": "+49 176 2115 9079",
+      "location": "Berlin, Germany",
+      "website": {
+        "url": "",
+        "label": "Projekte"
+      },
+      "customFields": []
+    },
+    "summary": {
+      "title": "About",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "content": "<p></p>"
+    },
+    "sections": {
+      "profiles": {
+        "title": "Profiles",
+        "icon": "",
+        "columns": 2,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": [
+          {
+            "id": "qr0dowtjrhxub1qipu7q3c5d",
+            "hidden": false,
+            "icon": "github",
+            "iconColor": "",
+            "network": "GitHub",
+            "username": "conamu",
+            "website": {
+              "url": "https://github.com/conamu",
+              "label": "",
+              "inlineLink": false
+            }
+          },
+          {
+            "id": "a7qyoc9guacbqlqcthqnwxpn",
+            "hidden": false,
+            "icon": "linkedin",
+            "iconColor": "",
+            "network": "LinkedIn",
+            "username": "Constantin Amundsen",
+            "website": {
+              "url": "https://www.linkedin.com/in/constantin-amundsen-950a88271",
+              "label": "",
+              "inlineLink": false
+            }
+          }
+        ]
+      },
+      "experience": {
+        "title": "Experience",
+        "icon": "",
+        "columns": 1,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": [
+          {
+            "id": "xwiwkd88ubz5slykswhysjxf",
+            "hidden": false,
+            "company": "Amboss SE",
+            "position": "Senior Software Engineer",
+            "location": "Torstra\u00dfe 19, 10119 Berlin",
+            "period": "May 2025 \u2013 December 2025",
+            "dates": {
+              "start": "2025-05",
+              "end": "2025-12",
+              "present": false
+            },
+            "website": {
+              "url": "https://amboss.com/",
+              "label": "",
+              "inlineLink": false
+            },
+            "description": "<p><strong>Work on Software, Developer Experience, Tooling and Infrastructure related Projects:</strong></p><ul><li><p>New Authentication System</p></li><li><p>Implementing NATS as a message bus for event driven architecture for all teams</p></li><li><p>Mentoring on new Tooling and Applications to improve teams</p></li></ul>",
+            "roles": []
+          },
+          {
+            "id": "s19fittyiwlk3zmx9yamzq90",
+            "hidden": false,
+            "company": "Home24 SE",
+            "position": "Software Engineer",
+            "location": "Otto-Ostrowski-Stra\u00dfe 3, 10249 Berlin",
+            "period": "August 2020 \u2013 April 2025",
+            "dates": {
+              "start": "2020-08",
+              "end": "2025-04",
+              "present": false
+            },
+            "website": {
+              "url": "https://www.home24.de",
+              "label": "",
+              "inlineLink": false
+            },
+            "description": "<p><strong>Development of a Multinational Webshop Platform</strong></p><ul><li><p><strong>Design and Implementation</strong>:<br>Design and implementation of microservices using AWS CDK and Cloudformation.</p></li><li><p><strong>Performance Optimization</strong>:<br>Optimized latency for serverless configurations and migrated to more cost-effective platforms and deployment methods.</p></li><li><p><strong>Third-Party Integrations</strong>:<br>Managed integrations with third-party APIs, ensuring a comprehensive solution for monitoring, alerting, and caching.</p></li><li><p><strong>Microservice Modernization</strong>:<br>Led refactoring and re-deployment of a microservice for managing and displaying user reviews using the Serverless Framework.</p></li><li><p><strong>GraphQL API Development</strong>:<br>Developed and expanded the central GraphQL API to integrate new microservices.</p></li><li><p><strong>Redis Optimization</strong>:<br>Improved Redis caching and enhanced real-time data synchronization with third-party providers.</p></li></ul><hr><p><strong>Automation, Testing, and Reliability</strong></p><ul><li><p><strong>CI/CD Enhancements</strong>:<br>Introduced and improved CI/CD pipelines using CircleCI for optimized deployment processes.</p></li><li><p><strong>Testing Practices</strong>:<br>Enhanced testing practices to ensure high reliability.</p></li><li><p><strong>API Documentation</strong>:<br>Established comprehensive API documentation using Postman for the team.</p></li><li><p><strong>Standardization</strong>:<br>Standardized development, testing, observability, and collaboration practices within the team.</p></li></ul><hr><p><strong>Mentoring and Talent Development</strong></p><ul><li><p><strong>Team Training</strong>:<br>Mentored and trained new team members in AWS, Go, and team standards.</p></li><li><p><strong>Knowledge Sharing</strong>:<br>Planned technical requirements and ensured continuous knowledge transfer within the team.</p></li></ul>",
+            "roles": []
+          }
+        ]
+      },
+      "education": {
+        "title": "Education",
+        "icon": "",
+        "columns": 1,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": []
+      },
+      "projects": {
+        "title": "Projects",
+        "icon": "",
+        "columns": 1,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": [
+          {
+            "id": "h833qia39i9a0czf9j154klv",
+            "hidden": false,
+            "name": "Minor open source PRs",
+            "period": "",
+            "dates": {
+              "start": null,
+              "end": null,
+              "present": false
+            },
+            "website": {
+              "url": "",
+              "label": "",
+              "inlineLink": false
+            },
+            "description": "<p>Minor Pullrequests for opensource projects that I used.</p>"
+          },
+          {
+            "id": "v3elm7spkuwlzjmac9gwzp4u",
+            "hidden": false,
+            "name": "Distributed Computing Library for Golang",
+            "period": "",
+            "dates": {
+              "start": null,
+              "end": null,
+              "present": false
+            },
+            "website": {
+              "url": "",
+              "label": "",
+              "inlineLink": false
+            },
+            "description": "<p>I built a small library that makes Monoliths scalable by default through cluster networking and internal services like distributed Caching, Storage and  Messaging.</p>"
+          },
+          {
+            "id": "ayyds5xdqdn8wt46rz62bogo",
+            "hidden": false,
+            "name": "Rewrite of productlisting logic",
+            "period": "January 2023 \u2013 May 2023",
+            "dates": {
+              "start": "2023-01",
+              "end": "2023-05",
+              "present": false
+            },
+            "website": {
+              "url": "",
+              "label": "",
+              "inlineLink": false
+            },
+            "description": "<p>For Home24 I had the responsiblity to rewrite a substantial Part of the product listing logic to enable fast Product Listing Pages, Filtering and personalized experiences for the users. Handles ~25k rpm with a max recorded load of ~70k rpm.</p>"
+          },
+          {
+            "id": "a71132g4vsjrpt3avhq4gqwh",
+            "hidden": false,
+            "name": "Selfhosted Projects",
+            "period": "",
+            "dates": {
+              "start": null,
+              "end": null,
+              "present": false
+            },
+            "website": {
+              "url": "",
+              "label": "",
+              "inlineLink": false
+            },
+            "description": "<p>I build and Selfhost solutions for my personal use and for learning.</p>"
+          }
+        ]
+      },
+      "skills": {
+        "title": "Skills",
+        "icon": "",
+        "columns": 1,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": [
+          {
+            "id": "fpve3k0740sytxqqjke5hqhd",
+            "hidden": false,
+            "icon": "",
+            "iconColor": "",
+            "name": "Golang",
+            "proficiency": "6 Years",
+            "level": 0,
+            "keywords": []
+          },
+          {
+            "id": "le1strkssae4q7pruj52bpjp",
+            "hidden": false,
+            "icon": "",
+            "iconColor": "",
+            "name": "Other Languages",
+            "proficiency": "1-2 Years",
+            "level": 0,
+            "keywords": [
+              "JavaScript",
+              "Typescript",
+              "Ruby",
+              "Python",
+              "PHP5"
+            ]
+          },
+          {
+            "id": "pbjma6mropif4gttm7p5y4sa",
+            "hidden": false,
+            "icon": "",
+            "iconColor": "",
+            "name": "AWS",
+            "proficiency": "4 Years",
+            "level": 0,
+            "keywords": [
+              "AWS CDK",
+              "Serverless Framework",
+              "Cloudformation"
+            ]
+          }
+        ],
+        "keywordLayout": "inline",
+        "layout": "default"
+      },
+      "languages": {
+        "title": "Languages",
+        "icon": "",
+        "columns": 1,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": [
+          {
+            "id": "sjghz7qk62fearayb3iql7hh",
+            "hidden": false,
+            "language": "German",
+            "fluency": "Mothertongue",
+            "level": 0
+          },
+          {
+            "id": "mmlpjz7rae9rg1k4bjaofbrx",
+            "hidden": false,
+            "language": "English",
+            "fluency": "Fluent",
+            "level": 0
+          },
+          {
+            "id": "s5inzchgaf1o2ui0fvy8u1ky",
+            "hidden": false,
+            "language": "Norwegian",
+            "fluency": "Mothertongue",
+            "level": 0
+          },
+          {
+            "id": "i8ur65de9q2pubj3rf6ry07g",
+            "hidden": false,
+            "language": "Italian",
+            "fluency": "Mothertongue",
+            "level": 0
+          }
+        ]
+      },
+      "interests": {
+        "title": "Interests",
+        "icon": "",
+        "columns": 1,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": []
+      },
+      "awards": {
+        "title": "Awards",
+        "icon": "",
+        "columns": 1,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": []
+      },
+      "certifications": {
+        "title": "Certificates",
+        "icon": "",
+        "columns": 1,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": [
+          {
+            "id": "s0u7fvxhuby6f6msawayod4j",
+            "hidden": false,
+            "title": "AWS Certified Cloud Developer",
+            "issuer": "Amazon Web Services Training and Certification",
+            "date": "February 2023",
+            "dates": {
+              "start": "2023-02",
+              "end": null,
+              "present": false
+            },
+            "website": {
+              "url": "https://www.credly.com/badges/c5a7195e-4997-4b1e-8bdd-d9e1b2c39a5f/public_url",
+              "label": "Certificate",
+              "inlineLink": false
+            },
+            "description": ""
+          }
+        ]
+      },
+      "publications": {
+        "title": "Publications",
+        "icon": "",
+        "columns": 1,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": []
+      },
+      "volunteer": {
+        "title": "Volunteering",
+        "icon": "",
+        "columns": 1,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": []
+      },
+      "references": {
+        "title": "References",
+        "icon": "",
+        "columns": 1,
+        "hidden": false,
+        "showHeading": true,
+        "keepTogether": false,
+        "startOnNewPage": false,
+        "items": []
+      }
+    },
+    "customSections": [],
+    "metadata": {
+      "template": "pikachu",
+      "layout": {
+        "sidebarWidth": 35,
+        "pages": [
+          {
+            "fullWidth": false,
+            "main": [
+              "summary",
+              "profiles",
+              "experience",
+              "projects",
+              "education",
+              "volunteer",
+              "references"
+            ],
+            "sidebar": [
+              "skills",
+              "interests",
+              "certifications",
+              "awards",
+              "publications",
+              "languages"
+            ]
+          }
+        ]
+      },
+      "page": {
+        "gapX": 4,
+        "gapY": 6,
+        "marginX": 18,
+        "marginY": 18,
+        "format": "a4",
+        "locale": "en-US",
+        "dateFormat": "long",
+        "hideLinkUnderline": false,
+        "hideIcons": false,
+        "hideSectionIcons": true
+      },
+      "design": {
+        "level": {
+          "icon": "star",
+          "type": "circle"
+        },
+        "colors": {
+          "primary": "rgba(71, 85, 105, 1)",
+          "text": "rgba(0, 0, 0, 1)",
+          "background": "rgba(255, 255, 255, 1)"
+        }
+      },
+      "typography": {
+        "body": {
+          "fontFamily": "IBM Plex Sans",
+          "fontWeights": [
+            "400"
+          ],
+          "fontSize": 9.8625,
+          "lineHeight": 1
+        },
+        "heading": {
+          "fontFamily": "IBM Plex Sans",
+          "fontWeights": [
+            "600"
+          ],
+          "fontSize": 12.8625,
+          "lineHeight": 1
+        }
+      },
+      "notes": "",
+      "styleRules": []
+    }
+  },
+  "name": "Resume"
+}

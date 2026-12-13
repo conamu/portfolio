@@ -12,6 +12,8 @@ import (
 	"github.com/conamu/portfolio/internal/config"
 )
 
+// CVData is held at construction time: the resume is embedded in the binary.
+
 // TemplateData is the common envelope passed to every template.
 type TemplateData struct {
 	Theme       config.Theme
@@ -31,9 +33,10 @@ type Handler struct {
 	theme     config.Theme
 	projects  []config.Project
 	about     config.About
+	cv        config.CVData
 }
 
-func New(fsys fs.FS, theme config.Theme, projects []config.Project, about config.About) *Handler {
+func New(fsys fs.FS, theme config.Theme, projects []config.Project, about config.About, cv config.CVData) *Handler {
 	funcMap := template.FuncMap{
 		"nl2br": func(s string) template.HTML {
 			escaped := template.HTMLEscapeString(s)
@@ -64,6 +67,7 @@ func New(fsys fs.FS, theme config.Theme, projects []config.Project, about config
 		theme:     theme,
 		projects:  projects,
 		about:     about,
+		cv:        cv,
 	}
 }
 
@@ -109,20 +113,11 @@ func (h *Handler) About(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) CV(w http.ResponseWriter, r *http.Request) {
-	cv, stale, err := config.FetchCV(h.about.CVApiURL)
-	if err != nil {
-		log.Printf("cv fetch error: %v", err)
-		http.Error(w, "Could not load CV data. Please try again later.", http.StatusBadGateway)
-		return
-	}
-	if stale {
-		log.Printf("cv: serving stale cached data")
-	}
 	h.render(w, "cv.html", TemplateData{
 		Theme: h.theme,
 		Page:  "cv",
 		About: h.about,
-		CV:    cv,
+		CV:    h.cv,
 	}, http.StatusOK)
 }
 

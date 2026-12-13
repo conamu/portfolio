@@ -58,7 +58,14 @@ func main() {
 		os.Exit(1)
 	}
 
-	h := handler.New(portfolio.FS, theme, projects, about)
+	// The CV is a committed snapshot, refreshed by scripts/refresh-cv.sh.
+	cv, err := config.LoadCV(dataFS, "cv.json")
+	if err != nil {
+		logger.Error("load cv", "err", err)
+		os.Exit(1)
+	}
+
+	h := handler.New(portfolio.FS, theme, projects, about, cv)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", h.Home)

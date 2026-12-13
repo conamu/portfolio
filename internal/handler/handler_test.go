@@ -1,7 +1,6 @@
 package handler
 
 import (
-	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -26,7 +25,11 @@ func newTestHandler(t *testing.T) *Handler {
 	if err != nil {
 		t.Fatalf("LoadAbout: %v", err)
 	}
-	return New(portfolio.FS, theme, projects, about)
+	cv, err := config.LoadCV(portfolio.FS, "data/cv.json")
+	if err != nil {
+		t.Fatalf("LoadCV: %v", err)
+	}
+	return New(portfolio.FS, theme, projects, about, cv)
 }
 
 func TestHomeRenders200(t *testing.T) {
@@ -70,21 +73,20 @@ func TestHealth(t *testing.T) {
 }
 
 func TestCVSuccess(t *testing.T) {
-	// Stub CV API stub on a fresh httptest server; first call populates the
-	// shared config cache with this stub's URL (test binary starts with empty cache).
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		fmt.Fprint(w, `{"data":{"basics":{"name":"Stub Person"},"sections":{"experience":{"items":[]},"skills":{"items":[]},"languages":{"items":[]},"certifications":{"items":[]},"projects":{"items":[]}}}}`)
-	}))
-	defer srv.Close()
-
 	theme, _ := config.LoadTheme(portfolio.FS, "data/theme.json")
 	about, err := config.LoadAbout(portfolio.FS, "data/about.json")
 	if err != nil {
 		t.Fatal(err)
 	}
-	about.CVApiURL = srv.URL
-	h := New(portfolio.FS, theme, nil, about)
+	cv := config.CVData{
+		Basics: config.CVBasics{
+			Name:     "Stub Person",
+			Headline: "Tester",
+			Email:    "stub@example.com",
+			Location: "Berlin",
+		},
+	}
+	h := New(portfolio.FS, theme, nil, about, cv)
 
 	rec := httptest.NewRecorder()
 	h.CV(rec, httptest.NewRequest(http.MethodGet, "/cv", nil))
@@ -92,7 +94,7 @@ func TestCVSuccess(t *testing.T) {
 		t.Fatalf("status = %d; body: %s", rec.Code, rec.Body.String())
 	}
 	if body := rec.Body.String(); !strings.Contains(body, "Stub Person") {
-		t.Errorf("expected stub CV name in body, got %q", body[:min(200, len(body))])
+		t.Errorf("expected fixture CV name in body, got %q", body[:min(200, len(body))])
 	}
 }
 
