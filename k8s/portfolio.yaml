@@ -21,9 +21,13 @@ spec:
         app: portfolio
     spec:
       terminationGracePeriodSeconds: 60
+      # Private ghcr pull credential synced from Vault by VSO (see new-infra ADR-0036).
+      # Requires VaultStaticSecret `registry-pull` in the portfolio namespace to sync.
+      imagePullSecrets:
+        - name: ghcr-conamu
       containers:
         - name: portfolio
-          image: conamu470/portfolio@sha256:61ccd4c34b11b47acedfa9a7e23be698c2e5be114e23f9afe2079f446d20924d
+          image: ghcr.io/conamu/portfolio@sha256:90404795426f4643258b92026b887a3a0dabb1db022802538d2225a4c22885de
           ports:
             - name: http
               containerPort: 8080
