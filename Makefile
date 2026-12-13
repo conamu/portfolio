@@ -5,7 +5,7 @@ TAG   ?= latest
 .PHONY: build push deploy verify
 
 build:
-	docker build -t $(IMAGE):$(TAG) .
+	docker buildx build --platform linux/amd64 -t $(IMAGE):$(TAG) .
 
 push: build
 	docker push $(IMAGE):$(TAG)

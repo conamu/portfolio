@@ -22,21 +22,16 @@ type CVData struct {
 }
 
 type CVBasics struct {
-	Name     string    `json:"name"`
-	Headline string    `json:"headline"`
-	Email    string    `json:"email"`
-	Location string    `json:"location"`
-	Picture  CVPicture `json:"picture"`
-	URL      CVLink    `json:"url"`
+	Name     string `json:"name"`
+	Headline string `json:"headline"`
+	Email    string `json:"email"`
+	Location string `json:"location"`
 }
 
-type CVPicture struct {
-	URL string `json:"url"`
-}
-
+// CVLink is an external link on a resume entry. The API exposes
+// website objects with a "url" and an optional "label"; we only need the URL.
 type CVLink struct {
-	Href  string `json:"href"`
-	Label string `json:"label"`
+	Href string `json:"url"`
 }
 
 type CVSections struct {
@@ -52,41 +47,45 @@ type CVSection[T any] struct {
 }
 
 type CVExperienceItem struct {
+	Hidden   bool   `json:"hidden"`
 	Company  string `json:"company"`
 	Position string `json:"position"`
-	Date     string `json:"date"`
+	Date     string `json:"period"`
 	Location string `json:"location"`
-	Summary  string `json:"summary"`
-	URL      CVLink `json:"url"`
+	Summary  string `json:"description"`
+	URL      CVLink `json:"website"`
 }
 
 type CVSkillItem struct {
+	Hidden      bool     `json:"hidden"`
 	Name        string   `json:"name"`
-	Description string   `json:"description"`
+	Description string   `json:"proficiency"`
 	Keywords    []string `json:"keywords"`
 }
 
 type CVLanguageItem struct {
-	Name        string `json:"name"`
-	Description string `json:"description"`
+	Hidden      bool   `json:"hidden"`
+	Name        string `json:"language"`
+	Description string `json:"fluency"`
 }
 
 type CVCertItem struct {
-	Name   string `json:"name"`
+	Hidden bool   `json:"hidden"`
+	Name   string `json:"title"`
 	Issuer string `json:"issuer"`
 	Date   string `json:"date"`
-	URL    CVLink `json:"url"`
+	URL    CVLink `json:"website"`
 }
 
 type CVProjectItem struct {
-	Name     string   `json:"name"`
-	Summary  string   `json:"summary"`
-	Date     string   `json:"date"`
-	URL      CVLink   `json:"url"`
-	Keywords []string `json:"keywords"`
+	Hidden  bool   `json:"hidden"`
+	Name    string `json:"name"`
+	Summary string `json:"description"`
+	Date    string `json:"period"`
+	URL     CVLink `json:"website"`
 }
 
-var cvClient = &http.Client{Timeout: 8 * time.Second}
+var cvClient = &http.Client{Timeout: 25 * time.Second}
 
 // now is time.Now; it is a variable so tests can substitute a fixed clock.
 var now = time.Now
@@ -181,5 +180,25 @@ func fetchCV(apiURL string) (CVData, error) {
 		return CVData{}, &FetchError{Op: "decode", Err: fmt.Errorf("payload has no usable CV content")}
 	}
 
-	return envelope.Data, nil
+	// Drop entries explicitly hidden in the resume; they must not be
+	// rendered on the public site.
+	env := envelope.Data
+	sec := &env.Sections
+	sec.Experience.Items = filterItems(sec.Experience.Items, func(i CVExperienceItem) bool { return i.Hidden })
+	sec.Skills.Items = filterItems(sec.Skills.Items, func(i CVSkillItem) bool { return i.Hidden })
+	sec.Languages.Items = filterItems(sec.Languages.Items, func(i CVLanguageItem) bool { return i.Hidden })
+	sec.Certs.Items = filterItems(sec.Certs.Items, func(i CVCertItem) bool { return i.Hidden })
+	sec.Projects.Items = filterItems(sec.Projects.Items, func(i CVProjectItem) bool { return i.Hidden })
+	return env, nil
+}
+
+func filterItems[T any](items []T, hidden func(T) bool) []T {
+	out := make([]T, 0, len(items))
+	for _, it := range items {
+		if hidden(it) {
+			continue
+		}
+		out = append(out, it)
+	}
+	return out
 }

@@ -134,12 +134,7 @@
                 </div>
                 {{if .Date}}<span class="cv-timeline__date">{{.Date}}</span>{{end}}
               </div>
-              {{if .Summary}}<p class="cv-timeline__summary">{{.Summary}}</p>{{end}}
-              {{if .Keywords}}
-              <ul class="cv-skill__keywords" style="margin-top:0.5rem">
-                {{range .Keywords}}<li class="tag">{{.}}</li>{{end}}
-              </ul>
-              {{end}}
+              {{if .Summary}}<p class="cv-timeline__summary">{{safeHTML .Summary}}</p>{{end}}
             </div>
           </li>
           {{end}}

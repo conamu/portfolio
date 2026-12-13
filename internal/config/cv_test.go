@@ -28,7 +28,7 @@ func setClock(t *testing.T, base time.Time) *time.Time {
 
 func validPayload(t *testing.T) string {
 	t.Helper()
-	return `{"data":{"basics":{"name":"Test Person"},"sections":{"experience":{"items":[{"company":"Acme","position":"Dev","date":"2024","location":"Berlin","summary":"Did things","url":{"href":"https://example.com","label":"Acme"}}]},"skills":{"items":[]},"languages":{"items":[]},"certifications":{"items":[]},"projects":{"items":[]}}}}`
+	return `{"data":{"basics":{"name":"Test Person","headline":"Tester","email":"t@example.com","location":"Berlin"},"sections":{"experience":{"items":[{"company":"Acme","position":"Dev","period":"2024","location":"Berlin","description":"Did things","website":{"url":"https://example.com","label":"Acme"}}]},"skills":{"items":[{"name":"Go","proficiency":"3 Years","keywords":["API"]}]},"languages":{"items":[{"language":"English","fluency":"Native"}]},"certifications":{"items":[{"title":"Cert","issuer":"Acme","date":"2024","website":{"url":"https://example.com/cert"}}]},"projects":{"items":[{"name":"Proj","period":"2024","description":"Did things","website":{"url":"https://example.com/proj"}}]}}}}`
 }
 
 func TestFetchCV_FreshCacheShortCircuit(t *testing.T) {
@@ -140,5 +140,28 @@ func TestFetchCV_EmptyPayloadRejected(t *testing.T) {
 	_, _, err := FetchCV(srv.URL)
 	if err == nil {
 		t.Fatal("expected decode/content error")
+	}
+}
+
+func TestFetchCV_HiddenItemsFiltered(t *testing.T) {
+	resetCache(t)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		fmt.Fprint(w, `{"data":{"basics":{"name":"Test Person"},"sections":{"experience":{"items":[{"company":"Visible","position":"Dev","hidden":false},{"company":"Secret","position":"Dev","hidden":true}]},"skills":{"items":[]},"languages":{"items":[{"language":"Hidden","fluency":"Native","hidden":true}]},"certifications":{"items":[]},"projects":{"items":[]}}}}`)
+	}))
+	defer srv.Close()
+	setClock(t, time.Now())
+	d, stale, err := FetchCV(srv.URL)
+	if err != nil || stale {
+		t.Fatalf("fetch: stale=%v err=%v", stale, err)
+	}
+	if len(d.Sections.Experience.Items) != 1 {
+		t.Fatalf("expected 1 visible experience item, got %d", len(d.Sections.Experience.Items))
+	}
+	if d.Sections.Experience.Items[0].Company != "Visible" {
+		t.Errorf("unexpected company %q", d.Sections.Experience.Items[0].Company)
+	}
+	if len(d.Sections.Languages.Items) != 0 {
+		t.Fatalf("expected hidden languages filtered out, got %d", len(d.Sections.Languages.Items))
 	}
 }

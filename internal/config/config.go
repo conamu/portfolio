@@ -60,7 +60,7 @@ type About struct {
 	Bio      string      `json:"bio"`
 	Photo    string      `json:"photo"`
 	CVURL    string      `json:"cv_url"`     // public rxresume URL (open in new tab button)
-	CVApiURL string      `json:"cv_api_url"` // rxresume stealthy API endpoint to fetch CV data
+	CVApiURL string      `json:"cv_api_url"` // public rxresume resume API endpoint (no auth)
 	CVLabel  string      `json:"cv_label"`
 	ShowCV   bool        `json:"show_cv"`
 	Links    []AboutLink `json:"links"`
