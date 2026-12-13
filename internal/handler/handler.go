@@ -126,6 +126,12 @@ func (h *Handler) CV(w http.ResponseWriter, r *http.Request) {
 	}, http.StatusOK)
 }
 
+// Health responds with 200 "ok" text/plain; no template rendering or data fetches.
+func (h *Handler) Health(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	w.Write([]byte("ok"))
+}
+
 // RobotsTxt serves /robots.txt: allow all routes and point at the sitemap.
 func (h *Handler) RobotsTxt(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
