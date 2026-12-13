@@ -174,4 +174,3 @@ func loggingMiddleware(next http.Handler, logger *slog.Logger) http.Handler {
 		)
 	})
 }
-
