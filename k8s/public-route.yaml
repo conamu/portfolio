@@ -1,0 +1,14 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: portfolio
+  namespace: portfolio
+spec:
+  parentRefs:
+    - name: platform-public
+      namespace: platform
+  hostnames: ["conamu.com"]
+  rules:
+    - backendRefs:
+        - name: portfolio
+          port: 80
