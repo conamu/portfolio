@@ -4,7 +4,7 @@
   <div class="about-card">
     <div class="about-card__photo-wrap">
       {{if .About.Photo}}
-      <img src="{{.About.Photo}}" alt="{{.About.Name}}" class="about-card__photo">
+      <picture><source type="image/webp" srcset="/static/img/profile.webp"><img src="{{.About.Photo}}" alt="{{.About.Name}}" class="about-card__photo" width="160" height="160"></picture>
       {{else}}
       <div class="about-card__photo-placeholder">👤</div>
       {{end}}

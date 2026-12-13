@@ -1,57 +1,86 @@
 [
   {
-    "id":                  "portfolio",
-    "title":               "Portfolio site",
-    "description":         "This site. Nothing special. Golang based webserver with html templates.",
-    "image":               "/static/img/placeholder.jpg",
-    "unsplash_author":     "Hal Gatewood",
+    "id": "portfolio",
+    "title": "Portfolio site",
+    "description": "This site. Nothing special. Golang based webserver with html templates.",
+    "image": "/static/img/placeholder.jpg",
+    "image_webp": "/static/img/placeholder.webp",
+    "unsplash_author": "Hal Gatewood",
     "unsplash_author_url": "https://unsplash.com/de/@halacious",
-    "tags":                ["Go", "Web"],
-    "url":                 "https://conamu.com",
-    "github":              "https://github.com/conamu/portfolio"
+    "tags": [
+      "Go",
+      "Web"
+    ],
+    "url": "https://conamu.com",
+    "github": "https://github.com/conamu/portfolio"
   },
   {
-    "id":                  "worker-lib",
-    "title":               "Golang Worker Library",
-    "description":         "A Module for Golang that allows easy creation and control of more complex goroutine use cases.",
-    "image":               "/static/img/worker.jpg",
-    "unsplash_author":     "Mark Hamilton",
+    "id": "worker-lib",
+    "title": "Golang Worker Library",
+    "description": "A Module for Golang that allows easy creation and control of more complex goroutine use cases.",
+    "image": "/static/img/worker.jpg",
+    "image_webp": "/static/img/worker.webp",
+    "unsplash_author": "Mark Hamilton",
     "unsplash_author_url": "https://unsplash.com/de/@monkey45",
-    "tags":                ["Go", "Concurrency", "OSS"],
-    "url":                 "",
-    "github":              "https://github.com/conamu/go-worker"
+    "tags": [
+      "Go",
+      "Concurrency",
+      "OSS"
+    ],
+    "url": "",
+    "github": "https://github.com/conamu/go-worker"
   },
   {
-    "id":                  "article-site",
-    "title":               "Redfiles.org Blog",
-    "description":         "This is an archive of articles, books and podcasts a customer wrote.",
-    "image":               "/static/img/placeholder.jpg",
-    "unsplash_author":     "Hal Gatewood",
+    "id": "article-site",
+    "title": "Redfiles.org Blog",
+    "description": "This is an archive of articles, books and podcasts a customer wrote.",
+    "image": "/static/img/placeholder.jpg",
+    "image_webp": "/static/img/placeholder.webp",
+    "unsplash_author": "Hal Gatewood",
     "unsplash_author_url": "https://unsplash.com/de/@halacious",
-    "tags":                ["Go", "Web", "Commercial"],
-    "url":                 "https://redfiles.org",
-    "github":              ""
+    "tags": [
+      "Go",
+      "Web",
+      "Commercial"
+    ],
+    "url": "https://redfiles.org",
+    "github": ""
   },
   {
-    "id":                  "mycorrhizal",
-    "title":               "Mycorrhizal - Distributed Computing library",
-    "description":         "A project to learn more about caching, datastructures, algorithms, networking, Open telemetry and more.",
-    "image":               "/static/img/mycorrhizal.jpg",
-    "unsplash_author":     "Alina Grubnyak",
+    "id": "mycorrhizal",
+    "title": "Mycorrhizal - Distributed Computing library",
+    "description": "A project to learn more about caching, datastructures, algorithms, networking, Open telemetry and more.",
+    "image": "/static/img/mycorrhizal.jpg",
+    "image_webp": "/static/img/mycorrhizal.webp",
+    "unsplash_author": "Alina Grubnyak",
     "unsplash_author_url": "https://unsplash.com/de/@alinnnaaaa",
-    "tags":                ["Go", "Module", "Distributed Computing", "Networking", "OSS"],
-    "url":                 "",
-    "github":              "https://github.com/conamu/mycorrhizal"
+    "tags": [
+      "Go",
+      "Module",
+      "Distributed Computing",
+      "Networking",
+      "OSS"
+    ],
+    "url": "",
+    "github": "https://github.com/conamu/mycorrhizal"
   },
   {
-    "id":                  "redlyne-club",
-    "title":               "Redlyne Club",
-    "description":         "An app for Communities centered around driving/riding any vehicles.",
-    "image":               "/static/img/mycorrhizal.jpg",
-    "unsplash_author":     "Alina Grubnyak",
+    "id": "redlyne-club",
+    "title": "Redlyne Club",
+    "description": "An app for Communities centered around driving/riding any vehicles.",
+    "image": "/static/img/mycorrhizal.jpg",
+    "image_webp": "/static/img/mycorrhizal.webp",
+    "unsplash_author": "Alina Grubnyak",
     "unsplash_author_url": "https://unsplash.com/de/@alinnnaaaa",
-    "tags":                ["Go", "Flutter", "Geodata", "Realtime data", "OTEL", "Web"],
-    "url":                 "",
-    "github":              ""
+    "tags": [
+      "Go",
+      "Flutter",
+      "Geodata",
+      "Realtime data",
+      "OTEL",
+      "Web"
+    ],
+    "url": "",
+    "github": ""
   }
 ]

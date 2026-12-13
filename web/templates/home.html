@@ -7,7 +7,7 @@
     {{range .Projects}}
     <article class="project-card">
       <div class="project-card__img-wrap">
-        <img src="{{.Image}}" alt="{{.Title}}" class="project-card__img" loading="lazy">
+        <picture><source type="image/webp" srcset="{{.ImageWebP}}"><img src="{{.Image}}" alt="{{.Title}}" class="project-card__img" loading="lazy" width="800" height="450"></picture>
         {{if .UnsplashAuthor}}
         <p class="project-card__unsplash">
           Photo by <a href="{{.UnsplashAuthorURL}}?utm_source=portfolio&utm_medium=referral" target="_blank" rel="noopener noreferrer">{{.UnsplashAuthor}}</a>

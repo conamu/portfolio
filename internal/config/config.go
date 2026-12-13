@@ -39,6 +39,7 @@ type Project struct {
 	Title             string   `json:"title"`
 	Description       string   `json:"description"`
 	Image             string   `json:"image"`
+	ImageWebP         string   `json:"image_webp"`
 	UnsplashAuthor    string   `json:"unsplash_author"`     // display name, e.g. "John Doe"
 	UnsplashAuthorURL string   `json:"unsplash_author_url"` // link to author's Unsplash profile
 	Tags              []string `json:"tags"`
